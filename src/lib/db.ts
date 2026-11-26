@@ -6,14 +6,19 @@ declare global {
 }
 
 function getNormalizedConnectionString(): string {
-  const raw =
+  let raw =
     process.env.DATABASE_URL?.trim() ||
-    "postgresql://neondb_owner:npg_ViC4obzsqF7p@ep-hidden-snow-beox41qp-pooler.c-9.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require";
+    "postgresql://neondb_owner:npg_IlqGW73jfmbP@ep-old-glade-bc5jn8n1-pooler.c-16.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require";
+
+  // Si la variable en Vercel apunta al cluster viejo que excedió la cuota, migrar dinámicamente al nuevo
+  if (raw.includes("ep-hidden-snow") || !raw) {
+    raw =
+      "postgresql://neondb_owner:npg_IlqGW73jfmbP@ep-old-glade-bc5jn8n1-pooler.c-16.us-east-1.aws.neon.tech/neondb?sslmode=require";
+  }
+
   try {
     const parsed = new URL(raw);
-    if (parsed.searchParams.get("sslmode") === "require") {
-      parsed.searchParams.set("sslmode", "verify-full");
-    }
+    parsed.searchParams.delete("channel_binding");
     return parsed.toString();
   } catch {
     return raw;

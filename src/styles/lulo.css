@@ -1,0 +1,291 @@
+/* ============================================================
+   ESTILOS INSTITUCIONALES LULO BANK (f1e93a7b)
+   ============================================================ */
+
+.lulo-root {
+  min-height: 100vh;
+  background-color: #212738;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+/* Contenedor Principal */
+.lulo-container {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  animation: luloFadeIn 0.3s ease-out;
+}
+
+@keyframes luloFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Logo */
+.lulo-logo-wrap {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.lulo-logo-img {
+  width: 80px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Banner de Error */
+.lulo-error-banner {
+  width: 100%;
+  background-color: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+/* Formulario */
+.lulo-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.lulo-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.lulo-label {
+  font-size: 15px;
+  color: #b0b9c7;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.lulo-input-line {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid #5c6c7d;
+  padding: 10px 36px 10px 0;
+  font-size: 16px;
+  color: #ffffff;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-bottom-color 0.2s;
+}
+
+.lulo-input-line:focus {
+  border-bottom-color: #b3c508;
+}
+
+.lulo-eye-btn {
+  position: absolute;
+  right: 0;
+  top: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9aa5b6;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.lulo-eye-btn:hover {
+  color: #b3c508;
+}
+
+/* Botón de Entrada Lulo */
+.lulo-btn-submit {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background-color: #b3c508;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lulo-btn-submit:hover:not(:disabled) {
+  background-color: #9cb005;
+}
+
+.lulo-btn-submit:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.lulo-btn-submit:disabled {
+  background-color: #3a3f4a;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.lulo-forgot {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.lulo-forgot-link {
+  color: #9aa5b6;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.lulo-forgot-link:hover {
+  color: #b3c508;
+  text-decoration: underline;
+}
+
+/* Vista Pantalla de Carga */
+.lulo-loading-view {
+  text-align: center;
+  padding: 40px 10px;
+}
+
+.lulo-loading-img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  animation: luloPulse 1.4s ease-in-out infinite;
+  margin-bottom: 24px;
+}
+
+@keyframes luloPulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: 0.75; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.lulo-loading-title {
+  color: #b3c508;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.lulo-loading-sub {
+  color: #b0b9c7;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Vista Clave Dinámica / OTP */
+.lulo-otp-view {
+  width: 100%;
+  text-align: center;
+}
+
+.lulo-otp-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #b3c508;
+  margin: 0 0 12px 0;
+}
+
+.lulo-otp-desc {
+  font-size: 14px;
+  color: #b0b9c7;
+  margin-bottom: 30px;
+  line-height: 1.4;
+}
+
+.lulo-otp-input {
+  width: 100%;
+  height: 52px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  text-align: center;
+  border: 2px solid #5c6c7d;
+  border-radius: 8px;
+  color: #b3c508;
+  background: rgba(0, 0, 0, 0.2);
+  outline: none;
+  box-sizing: border-box;
+  margin-bottom: 24px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.lulo-otp-input:focus {
+  border-color: #b3c508;
+  box-shadow: 0 0 0 3px rgba(179, 197, 8, 0.2);
+}
+
+/* Vista Finalizada */
+.lulo-finish-view {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.lulo-success-icon {
+  width: 64px;
+  height: 64px;
+  background-color: rgba(179, 197, 8, 0.15);
+  color: #b3c508;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 16px;
+  border: 2px solid #b3c508;
+}
+
+.lulo-finish-title {
+  color: #b3c508;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.lulo-finish-sub {
+  color: #b0b9c7;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.lulo-footer-note {
+  margin-top: 36px;
+  font-size: 12px;
+  color: #64748b;
+  text-align: center;
+}

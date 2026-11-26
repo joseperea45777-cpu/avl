@@ -1,0 +1,356 @@
+/* ==========================================================================
+   Davivienda PSE - Interfaz Gráfica Oficial Fiel
+   ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background-color: #2b2523;
+    overflow-x: hidden;
+}
+
+/* Header superior */
+.top-header {
+    background-color: #ffffff;
+    width: 100%;
+    padding: 10px 15px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.top-header .date-text {
+    color: #486581;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.top-header .cus-text {
+    color: #486581;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-top: 2px;
+}
+
+.red-divider-line {
+    width: 100%;
+    height: 2px;
+    background-color: #e51d2c;
+    position: relative;
+    z-index: 10;
+}
+
+/* Contenedor principal con fondo difuminado */
+.main-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 65px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px 50px 15px;
+    overflow: hidden;
+}
+
+/* Fondo con efecto blur idéntico */
+.bg-blur-layer {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    filter: blur(14px) brightness(0.68);
+    transform: scale(1.08);
+    z-index: 1;
+}
+
+.bg-warm-tint {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(60, 30, 20, 0.25) 0%, rgba(20, 15, 12, 0.6) 100%);
+    z-index: 2;
+}
+
+/* Contenido centrado */
+.content-box {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Títulos principales */
+.title-persona {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 300;
+    text-align: center;
+    letter-spacing: 0.3px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    margin-bottom: 2px;
+}
+
+.title-pse {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.2px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    margin-bottom: 24px;
+}
+
+/* Tarjeta / Card redondeada */
+.card-davivienda {
+    width: 100%;
+    max-width: 430px;
+    background: rgba(228, 228, 233, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 3.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 36px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    padding: 34px 28px 36px 28px;
+    text-align: center;
+}
+
+/* Título interno de la tarjeta */
+.card-instruction {
+    font-size: 17px;
+    font-weight: 800;
+    color: #050505;
+    margin-bottom: 22px;
+    letter-spacing: -0.2px;
+}
+
+/* Formulario */
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.field-label {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 7px;
+    text-align: center;
+}
+
+/* Select de tipo de documento */
+.select-wrapper {
+    position: relative;
+    width: 285px;
+    max-width: 100%;
+}
+
+.custom-select {
+    width: 100%;
+    height: 42px;
+    background-color: #ffffff;
+    border: 1px solid #c0c0c6;
+    border-radius: 12px;
+    padding: 0 36px 0 16px;
+    font-size: 15px;
+    color: #222222;
+    font-weight: 500;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    outline: none;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.select-wrapper::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #444444;
+    pointer-events: none;
+}
+
+/* Input de número de documento */
+.custom-input {
+    width: 205px;
+    height: 42px;
+    background-color: #ffffff;
+    border: 1.5px solid #99999f;
+    border-radius: 12px;
+    padding: 0 12px;
+    font-size: 16px;
+    color: #111111;
+    font-weight: 600;
+    text-align: center;
+    outline: none;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-input:focus {
+    border-color: #e51d2c;
+    box-shadow: 0 0 0 3px rgba(229, 29, 44, 0.18);
+}
+
+/* Fila de botones */
+.buttons-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 26px;
+}
+
+/* Botón base */
+.btn-action {
+    width: 142px;
+    height: 44px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+.btn-action:active {
+    transform: scale(0.98);
+}
+
+/* Botón Continuar (Rojo Davivienda) */
+.btn-red {
+    background: linear-gradient(180deg, #f02534 0%, #d71321 100%);
+    box-shadow: 0 4px 8px rgba(215, 19, 33, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.btn-red:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 5px 12px rgba(215, 19, 33, 0.55);
+}
+
+/* Botón Cancelar (Gris Oscuro) */
+.btn-gray {
+    background: linear-gradient(180deg, #6c7178 0%, #53575d 100%);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-gray:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Resumen del documento en paso 2 */
+.doc-summary-badge {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid #d0d0d8;
+    border-radius: 20px;
+    padding: 6px 16px;
+    margin-bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #222;
+    font-weight: 600;
+}
+
+.btn-link-change {
+    color: #e51d2c;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.btn-link-change:hover {
+    text-decoration: underline;
+}
+
+/* Enlace olvidó clave */
+.forgot-pass-wrap {
+    margin-top: 6px;
+    margin-bottom: 4px;
+}
+
+.forgot-link {
+    color: #486581;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.forgot-link:hover {
+    color: #e51d2c;
+    text-decoration: underline;
+}
+
+/* Alerta de error para error.php */
+.error-alert-box {
+    background: #ffebee;
+    border: 1.5px solid #ef5350;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    color: #c62828;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(198, 40, 40, 0.15);
+}
+
+/* Responsividad para móviles pequeños */
+@media (max-width: 420px) {
+    .title-persona {
+        font-size: 27px;
+    }
+    .title-pse {
+        font-size: 22px;
+    }
+    .card-davivienda {
+        padding: 26px 18px 28px 18px;
+        border-radius: 28px;
+    }
+    .select-wrapper {
+        width: 100%;
+    }
+    .custom-input {
+        width: 190px;
+    }
+    .btn-action {
+        width: 125px;
+        height: 42px;
+        font-size: 15px;
+    }
+}

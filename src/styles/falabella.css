@@ -1,0 +1,283 @@
+/* ============================================================
+   ESTILOS INSTITUCIONALES BANCO FALABELLA (2e8f4a1c)
+   ============================================================ */
+
+.fala-root {
+  min-height: 100vh;
+  background-color: #f7f9fa;
+  font-family: Arial, Helvetica, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #333333;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+/* Contenedor Principal */
+.fala-container {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e9ec;
+  padding: 32px 28px;
+  box-sizing: border-box;
+  animation: falaFadeIn 0.3s ease-out;
+}
+
+@keyframes falaFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header con Logos */
+.fala-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.fala-logo-main {
+  height: 48px;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+.fala-logo-pago {
+  height: 40px;
+  max-width: 90px;
+  object-fit: contain;
+}
+
+/* Mensajes de Alerta / Error */
+.fala-error-banner {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Formulario */
+.fala-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fala-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.fala-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.fala-select,
+.fala-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+  color: #1e293b;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fala-select:focus,
+.fala-input:focus {
+  border-color: #007a34;
+  box-shadow: 0 0 0 3px rgba(0, 122, 52, 0.15);
+}
+
+.fala-btn-submit {
+  height: 46px;
+  background-color: #007a34;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background-color 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fala-btn-submit:hover:not(:disabled) {
+  background-color: #005f28;
+}
+
+.fala-btn-submit:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.fala-btn-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Links Inferiores */
+.fala-links {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.fala-link {
+  color: #007a34;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.fala-link:hover {
+  text-decoration: underline;
+  color: #005f28;
+}
+
+/* Vista Pantalla de Carga */
+.fala-loading-view {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.fala-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e2e8f0;
+  border-top-color: #007a34;
+  border-radius: 50%;
+  animation: falaSpin 0.9s linear infinite;
+  margin: 24px auto 16px;
+}
+
+@keyframes falaSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fala-loading-title {
+  color: #072146;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.fala-loading-sub {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Vista OTP */
+.fala-otp-view {
+  text-align: center;
+}
+
+.fala-otp-title {
+  color: #1e293b;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 12px 0 6px;
+}
+
+.fala-otp-desc {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.fala-otp-input {
+  width: 100%;
+  height: 52px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  text-align: center;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  color: #007a34;
+  margin: 12px 0;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fala-otp-input:focus {
+  border-color: #007a34;
+  box-shadow: 0 0 0 3px rgba(0, 122, 52, 0.15);
+}
+
+/* Vista Finalizada */
+.fala-finish-view {
+  text-align: center;
+  padding: 24px 10px;
+}
+
+.fala-success-icon {
+  width: 64px;
+  height: 64px;
+  background-color: #ecfdf5;
+  color: #007a34;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 16px;
+  border: 2px solid #a7f3d0;
+}
+
+.fala-finish-title {
+  color: #065f46;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.fala-finish-sub {
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.fala-footer-note {
+  margin-top: 24px;
+  font-size: 12px;
+  color: #94a3b8;
+  text-align: center;
+}

@@ -1,0 +1,639 @@
+/* ==========================================================================
+   Estilos Institucionales Banco de Bogotá - Banca Virtual (1a9f3d8c)
+   ========================================================================== */
+
+:root {
+  --bv-blue: #0043a9;
+  --bv-text: #1f2937;
+  --bv-muted: #6b7280;
+  --bv-input-border: #d1d5db;
+  --bv-bg-light: #f3f4f6;
+  --bv-dark-blue: #0043a9;
+  --bv-error-red: #dc3545;
+}
+
+.bogota-page-wrap {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', 'Inter', sans-serif;
+  background-color: #f7f7f7;
+  color: var(--bv-text);
+  box-sizing: border-box;
+}
+
+.bv-wrap {
+  max-width: 450px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.bv-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--bv-text);
+  text-align: left;
+  margin: 0 0 15px 0;
+}
+
+/* Banner de Ayuda con Imagen */
+.bv-help-block {
+  background-color: var(--bv-dark-blue);
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bv-help-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-left: 85px;
+  min-height: 55px;
+}
+
+.bv-help-img {
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 85px;
+  height: 85px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.bv-help-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: translateX(5px);
+}
+
+.bv-help-text {
+  flex-grow: 1;
+  line-height: 1.4;
+}
+
+.bv-help-text-main {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bv-help-text-sub {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.bv-help-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Tarjeta Principal de Login */
+.bv-login-card {
+  background: #fff;
+  padding: 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.bv-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--bv-input-border);
+}
+
+.bv-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 15px 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--bv-muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.bv-tab.is-active {
+  color: var(--bv-blue);
+  border-bottom-color: var(--bv-blue);
+}
+
+.bv-alert-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f0f7ff;
+  color: #5a6772;
+  padding: 12px 18px;
+  font-size: 13px;
+  gap: 10px;
+  margin: 0;
+}
+
+.bv-close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  font-weight: 300;
+  color: #5a6772;
+  cursor: pointer;
+  padding: 0;
+}
+
+.bv-content-wrapper {
+  padding: 20px;
+}
+
+.bv-input-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bv-text);
+  margin-bottom: 8px;
+}
+
+.bv-input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.bv-input-group select {
+  height: 48px;
+  width: 95px;
+  border: 1px solid var(--bv-input-border);
+  border-radius: 4px;
+  padding: 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--bv-blue);
+  outline: none;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.bv-input-group input[type="text"],
+.bv-input-group input[type="tel"] {
+  height: 48px;
+  flex-grow: 1;
+  border: 1px solid var(--bv-input-border);
+  border-radius: 4px;
+  padding: 0 12px;
+  font-size: 16px;
+  outline: none;
+  color: var(--bv-text);
+}
+
+.bv-password-group {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.bv-password-group input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--bv-input-border);
+  border-radius: 4px;
+  padding: 0 45px 0 12px;
+  font-size: 18px;
+  outline: none;
+  letter-spacing: 2px;
+  color: var(--bv-text);
+  box-sizing: border-box;
+}
+
+.bv-input-group select:focus,
+.bv-input-group input:focus,
+.bv-password-group input:focus {
+  border-color: var(--bv-blue);
+  box-shadow: 0 0 0 2px rgba(0, 67, 169, 0.25);
+}
+
+.bv-toggle-pass {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  outline: none;
+  z-index: 2;
+}
+
+.bv-submit-btn {
+  width: 100%;
+  font-weight: 700;
+  height: 50px;
+  border-radius: 50px;
+  transition: background-color 0.2s ease;
+  background-color: #f5f5f5;
+  color: var(--bv-muted);
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  cursor: not-allowed;
+  font-size: 16px;
+}
+
+.bv-submit-btn:not(:disabled) {
+  background-color: var(--bv-dark-blue);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.bv-submit-btn:not(:disabled):hover {
+  background-color: #003687;
+}
+
+.bv-links-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--bv-input-border);
+}
+
+.bv-link {
+  color: var(--bv-blue);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bv-legal-text {
+  margin-top: 25px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--bv-muted);
+  text-align: center;
+}
+
+.bv-promo-ad {
+  display: block;
+  max-width: 380px;
+  margin: 20px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.bv-promo-ad img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   Overlay de Carga con los 3 Círculos Animados Oficiales (Loader Bogotá)
+   ========================================================================== */
+.bv-loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 25, 71, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  flex-direction: column;
+}
+
+.bv-loader-dots {
+  position: relative;
+  width: 80px;
+  height: 70px;
+  animation: bvRotate 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+.bv-loader-dots div {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+}
+
+.bv-loader-dots div:nth-child(1) {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #FF0000;
+}
+
+.bv-loader-dots div:nth-child(2) {
+  bottom: 0;
+  left: 0;
+  background-color: #0000FF;
+}
+
+.bv-loader-dots div:nth-child(3) {
+  bottom: 0;
+  right: 0;
+  background-color: #FFFF00;
+}
+
+@keyframes bvRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bv-loading-text {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ==========================================================================
+   Popup Modal de Error (Tus datos no coinciden)
+   ========================================================================== */
+.bv-error-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 25, 71, 0.85);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.bv-error-popup {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.bv-error-popup .icon-warning {
+  width: 50px;
+  height: 50px;
+  background-color: #e07b00;
+  border-radius: 50%;
+  margin: 0 auto 20px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.bv-error-popup h2 {
+  font-size: 22px;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+
+.bv-error-popup p {
+  font-size: 15px;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+.bv-error-popup button {
+  background-color: var(--bv-dark-blue);
+  color: #fff;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.bv-error-popup button:hover {
+  background-color: #003687;
+}
+
+/* ==========================================================================
+   Vista de Token (otp.php)
+   ========================================================================== */
+.bv-token-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  padding: 25px;
+  margin-top: 15px;
+}
+
+.bv-token-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.bv-token-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--bv-text);
+  margin: 0;
+}
+
+.bv-token-desc {
+  font-size: 14px;
+  color: var(--bv-muted);
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+.bv-token-inputs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.bv-token-digit {
+  width: 44px;
+  height: 52px;
+  text-align: center;
+  font-size: 22px;
+  border: 1.5px solid #cbd5e0;
+  border-radius: 6px;
+  outline: none;
+  font-weight: 700;
+}
+
+.bv-token-digit:focus {
+  border-color: var(--bv-blue);
+  box-shadow: 0 0 0 2px rgba(0, 67, 169, 0.2);
+}
+
+.bv-token-error-msg {
+  color: #dc2626;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   Vista de Token Móvil / SMS (tokemovil.php)
+   ========================================================================== */
+.bv-sms-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  margin-top: 15px;
+}
+
+.bv-notification-bar {
+  display: flex;
+  align-items: center;
+  background-color: #f0fdf4;
+  color: #166534;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.bv-sms-input {
+  width: 100%;
+  max-width: 240px;
+  height: 48px;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 4px;
+  border: 1.5px solid #cbd5e0;
+  border-radius: 6px;
+  margin: 0 auto 20px auto;
+  display: block;
+  outline: none;
+}
+
+.bv-sms-input:focus {
+  border-color: var(--bv-blue);
+}
+
+/* ==========================================================================
+   Pantalla de Éxito / Finalizado
+   ========================================================================== */
+.bv-success-card {
+  background-color: #ffffff;
+  padding: 35px 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  margin: 40px auto;
+}
+
+.bv-success-icon-wrap {
+  width: 68px;
+  height: 68px;
+  background-color: #e8f5e9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+}
+
+.bv-success-icon {
+  width: 36px;
+  height: 36px;
+  color: #2e7d32;
+}
+
+.bv-success-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--bv-dark-blue);
+  margin: 0 0 10px 0;
+}
+
+.bv-success-desc {
+  font-size: 14px;
+  color: var(--bv-muted);
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+}
+
+.bv-success-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 22px;
+}
+
+.bv-success-cus {
+  font-size: 15px;
+  color: var(--bv-dark-blue);
+  margin-bottom: 4px;
+}
+
+.bv-success-cus strong {
+  font-family: monospace;
+  font-size: 16px;
+}
+
+.bv-success-date {
+  font-size: 12px;
+  color: #718096;
+  margin: 0;
+}
+
+.bv-btn-home {
+  display: inline-block;
+  width: 100%;
+  padding: 13px;
+  background-color: var(--bv-dark-blue);
+  color: #ffffff;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.bv-btn-home:hover {
+  background-color: #003687;
+}

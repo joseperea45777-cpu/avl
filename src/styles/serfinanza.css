@@ -1,0 +1,461 @@
+/* ==========================================================================
+   Banco Serfinanza (7a1d8e3f) - Estilos Corporativos y Responsivos
+   ========================================================================== */
+
+.serf-page-wrapper {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #333333;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.serf-header {
+  background: #f0f0f0;
+  box-shadow: 0 4px 6px -1px rgba(73, 80, 87, 0.15);
+  border-bottom: 1px solid #c3c4c5;
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.serf-logo-img {
+  height: auto;
+  max-height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Contenido Principal */
+.serf-main-container {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 30px 20px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.serf-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Panel Izquierdo: Formulario */
+.serf-form-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.serf-card {
+  border: 1px solid #cccccc;
+  border-radius: 20px;
+  background: #ffffff;
+  padding: 45px 40px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+  position: relative;
+}
+
+.serf-card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.serf-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.serf-vig-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.serf-card-title {
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  color: #170c84;
+  line-height: 1.35;
+  flex: 1;
+}
+
+/* Error Alert */
+.serf-alert-error {
+  background-color: #fee2e2;
+  border: 1px solid #f87171;
+  color: #b91c1c;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 20px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Input y Teclado */
+.serf-input-group {
+  margin-bottom: 25px;
+}
+
+.serf-input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #170c84;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 4px 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.serf-input-wrapper:focus-within {
+  border-color: #352ba0;
+  box-shadow: 0 0 0 3px rgba(23, 12, 132, 0.15);
+}
+
+.serf-input-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.serf-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #495057;
+  padding: 10px 4px;
+  background: transparent;
+  width: 100%;
+}
+
+.serf-input::placeholder {
+  color: #8c98a4;
+}
+
+/* Teclado Virtual */
+.serf-virtual-keypad-container {
+  margin-top: 15px;
+  background: #fbfbfd;
+  border: 1px solid #d4d4df;
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.serf-keypad-hint {
+  font-size: 12px;
+  color: #555566;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.serf-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.serf-key-btn {
+  background: #ffffff;
+  border: 1px solid #c1c1c1;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #170c84;
+  padding: 10px 0;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.serf-key-btn:hover {
+  background: #170c84;
+  color: #ffffff;
+  border-color: #170c84;
+}
+
+.serf-key-btn:active {
+  transform: scale(0.96);
+}
+
+.serf-key-btn--ctrl {
+  background: #5a6268;
+  color: #ffffff;
+  border-color: #5a6268;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.serf-key-btn--ctrl:hover {
+  background: #444b50;
+  border-color: #444b50;
+  color: #ffffff;
+}
+
+.serf-key-btn--clear {
+  background: #dc3545;
+  color: #ffffff;
+  border-color: #dc3545;
+  font-size: 13px;
+}
+
+.serf-key-btn--clear:hover {
+  background: #bd2130;
+  border-color: #bd2130;
+  color: #ffffff;
+}
+
+/* Botones Principales */
+.serf-btn-group {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 25px 0 20px;
+}
+
+.serf-btn-primary {
+  background-color: #170c84;
+  border: 1px solid #170c84;
+  border-radius: 20px;
+  min-width: 130px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 28px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.serf-btn-primary:hover:not(:disabled) {
+  background-color: #352ba0;
+}
+
+.serf-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.serf-btn-primary:disabled {
+  background-color: #9ca3af;
+  border-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.serf-btn-secondary {
+  background-color: #ffffff;
+  border: 1px solid #c3c4c5;
+  border-radius: 20px;
+  min-width: 110px;
+  color: #555555;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.serf-btn-secondary:hover {
+  background-color: #f1f1f1;
+  color: #333333;
+}
+
+/* Enlaces de Ayuda */
+.serf-help-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.serf-link {
+  color: #170c84;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: text-decoration 0.2s;
+}
+
+.serf-link:hover {
+  text-decoration: underline;
+}
+
+/* Panel Derecho: Banner */
+.serf-banner-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.serf-banner-img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Loader Overlay */
+.serf-loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(2px);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.serf-loader-box {
+  background: #ffffff;
+  padding: 35px 45px;
+  border-radius: 16px;
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.serf-spinner {
+  width: 52px;
+  height: 52px;
+  border: 5px solid #e5e7eb;
+  border-top: 5px solid #170c84;
+  border-radius: 50%;
+  animation: serfSpin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes serfSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.serf-loader-title {
+  color: #170c84;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.serf-loader-subtitle {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+/* Footer */
+.serf-footer {
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+.serf-footer-line {
+  text-align: center;
+  color: #707070;
+  font-size: 13px;
+  border-top: 1px solid #bbbbbb;
+  padding-top: 15px;
+  margin-bottom: 20px;
+}
+
+.serf-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.serf-cert-logos {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.serf-cert-img {
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+}
+
+.serf-copyright {
+  font-size: 12px;
+  color: #666666;
+}
+
+/* Éxito / Finalizado */
+.serf-success-card {
+  text-align: center;
+  padding: 50px 30px;
+}
+
+.serf-success-icon {
+  width: 64px;
+  height: 64px;
+  background-color: #d1fae5;
+  color: #059669;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 20px;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .serf-content-grid {
+    grid-template-columns: 1fr;
+  }
+  .serf-banner-panel {
+    display: none;
+  }
+  .serf-header {
+    padding: 14px 20px;
+  }
+  .serf-card {
+    padding: 35px 25px;
+  }
+}
+
+@media (max-width: 576px) {
+  .serf-card-title {
+    font-size: 17px;
+  }
+  .serf-help-links {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  .serf-footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,0 +1,322 @@
+/* ============================================================
+   ESTILOS INSTITUCIONALES BANCO FINANDINA (0b7d3e9a)
+   ============================================================ */
+
+.fina-root {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  font-family: Arial, Helvetica, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #333333;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+/* Contenedor Principal */
+.fina-container {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eaeaea;
+  overflow: hidden;
+  animation: finaFadeIn 0.3s ease-out;
+}
+
+@keyframes finaFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Banner / Header */
+.fina-banner {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.fina-logo-img {
+  max-width: 220px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Cuerpo de la Tarjeta */
+.fina-card-body {
+  padding: 28px 24px 32px;
+}
+
+/* Banner de Error */
+.fina-error-banner {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Formularios */
+.fina-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.fina-field {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  text-align: left;
+}
+
+.fina-input-underline {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-bottom: 2px solid #dcdcdc;
+  font-size: 16px;
+  color: #1e293b;
+  background: transparent;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+  padding: 0 4px;
+}
+
+.fina-input-underline:focus {
+  border-bottom-color: #f08ba7;
+}
+
+.fina-forgot-link {
+  align-self: flex-end;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.fina-forgot-link:hover {
+  color: #e91e63;
+  text-decoration: underline;
+}
+
+/* Botones */
+.fina-btn-primary {
+  width: 100%;
+  height: 44px;
+  background-color: #f08ba7;
+  color: #ffffff;
+  border: none;
+  border-radius: 22px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.fina-btn-primary:hover:not(:disabled) {
+  background-color: #e27493;
+}
+
+.fina-btn-primary:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.fina-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.fina-btn-secondary {
+  width: 100%;
+  height: 44px;
+  background-color: #ffffff;
+  color: #f08ba7;
+  border: 1px solid #f08ba7;
+  border-radius: 22px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.fina-btn-secondary:hover {
+  background-color: #fdf2f5;
+}
+
+/* Vista Pantalla de Carga */
+.fina-loading-view {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.fina-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #fce7ed;
+  border-top-color: #f08ba7;
+  border-radius: 50%;
+  animation: finaSpin 0.9s linear infinite;
+  margin: 20px auto 16px;
+}
+
+@keyframes finaSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fina-loading-title {
+  color: #072146;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.fina-loading-sub {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Vista OTP */
+.fina-otp-view {
+  text-align: center;
+}
+
+.fina-otp-title {
+  color: #1e293b;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 12px 0 6px;
+}
+
+.fina-otp-desc {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.fina-otp-input {
+  width: 100%;
+  height: 52px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  text-align: center;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  color: #ee252a;
+  margin: 12px 0;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fina-otp-input:focus {
+  border-color: #ee252a;
+  box-shadow: 0 0 0 3px rgba(238, 37, 42, 0.15);
+}
+
+.fina-btn-otp {
+  background-color: #ee252a;
+}
+
+.fina-btn-otp:hover:not(:disabled) {
+  background-color: #d6181d;
+}
+
+/* Vista Finalizada */
+.fina-finish-view {
+  text-align: center;
+  padding: 24px 10px;
+}
+
+.fina-success-icon {
+  width: 64px;
+  height: 64px;
+  background-color: #fdf2f5;
+  color: #ee252a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 16px;
+  border: 2px solid #fecdd3;
+}
+
+.fina-finish-title {
+  color: #9f1239;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.fina-finish-sub {
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.fina-footer-links {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.fina-link-action {
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fina-link-action:hover {
+  text-decoration: underline;
+}
+
+.fina-link-help {
+  color: #64748b;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.fina-footer-note {
+  margin-top: 24px;
+  font-size: 12px;
+  color: #94a3b8;
+  text-align: center;
+}

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="43 41 220 67">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+      .cls-4 {
+        clip-path: url(#clippath-1);
+      }
+      .cls-5 {
+        clip-path: url(#clippath-3);
+      }
+      .cls-6 {
+        clip-path: url(#clippath-4);
+      }
+      .cls-7 {
+        clip-path: url(#clippath-2);
+      }
+      .cls-10 {
+        fill: url(#Degradado_sin_nombre_8-3);
+      }
+      .cls-11 {
+        fill: url(#Degradado_sin_nombre_8-5);
+      }
+      .cls-12 {
+        fill: url(#Degradado_sin_nombre_8-2);
+      }
+      .cls-13 {
+        fill: url(#Degradado_sin_nombre_8-4);
+      }
+      .cls-14 {
+        fill: url(#Degradado_sin_nombre_8);
+      }
+      .cls-17 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <path class="cls-1" d="M130.73,54.43c-7.14,0-11.1,3.4-13.34,11.86v-10.56c0-.72-.58-1.3-1.3-1.3h-9.6c-.72,0-1.3.58-1.3,1.3v48.42c0,.72.58,1.3,1.3,1.3h9.59c.72,0,1.31-.58,1.31-1.3v-25.41c0-7.97,2.98-10.79,11.4-10.79h5.35c.56,0,1.04-.35,1.23-.87,1.58-4.29,4.12-7.78,7.49-10.32,1-.75.47-2.34-.78-2.34h-11.34Z"/>
+    </clipPath>
+    <linearGradient id="Degradado_sin_nombre_8" x1="-1424.82" y1="2784.41" x2="-1424.01" y2="2784.41" gradientTransform="translate(371486.47 -725796.85) scale(260.69)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00c5fd"/>
+      <stop offset=".32" stop-color="#00d8cb"/>
+      <stop offset=".78" stop-color="#00f389"/>
+      <stop offset="1" stop-color="#00fe70"/>
+    </linearGradient>
+    <clipPath id="clippath-1">
+      <path class="cls-1" d="M59.52,92.73l3.9-12.73c.17-.55.67-.92,1.25-.92h13.05c6.62,0,9.97,2.6,9.97,7.72,0,4.84-3.52,7.62-9.67,7.62h-17.25c-.88,0-1.5-.85-1.25-1.68M63.43,68.2l-3.92-12.53c-.26-.84.37-1.69,1.24-1.69h14.38c6.23,0,9.25,2.39,9.25,7.31,0,5.41-2.98,7.82-9.66,7.82h-10.05c-.57,0-1.07-.37-1.24-.92M46.57,42.9c-.88,0-1.5.85-1.24,1.69l8.81,28.15c.15.49.16,1.02.01,1.51l-8.84,29.57c-.25.84.38,1.68,1.25,1.68h31.34c19.12,0,21.98-10.82,21.98-17.27,0-8-3.53-12.73-11.09-14.78,5.52-2.71,8.32-7.52,8.32-14.31,0-10.78-7.39-16.24-21.97-16.24h-28.57Z"/>
+    </clipPath>
+    <linearGradient id="Degradado_sin_nombre_8-2" x1="-1424.82" y1="2800.8" x2="-1424.01" y2="2800.8" gradientTransform="translate(371486.47 730223.62) scale(260.69 -260.69)" xlink:href="#Degradado_sin_nombre_8"/>
+    <clipPath id="clippath-2">
+      <path class="cls-1" d="M192.32,68.7c-.72,0-1.3.59-1.3,1.31v6.92c0,.72.58,1.3,1.3,1.3h15.83c.31,0,.58-.2.66-.5l1.16-3.86c.07-.25.07-.51,0-.75l-1.23-3.94c-.09-.29-.36-.49-.66-.49h-15.75Z"/>
+    </clipPath>
+    <linearGradient id="Degradado_sin_nombre_8-3" x1="-1424.82" y1="2784.42" x2="-1424.01" y2="2784.42" gradientTransform="translate(371486.47 -725804.87) scale(260.69)" xlink:href="#Degradado_sin_nombre_8"/>
+    <clipPath id="clippath-3">
+      <path class="cls-1" d="M162.76,64.56c6.94,0,10.68,3.34,11.44,10.21h-23.86c1.29-6.78,5.46-10.21,12.42-10.21M163.06,54.09c-15.5,0-25.13,10.14-25.13,26.47s9.63,25.24,25.14,25.24c10.14,0,17.25-4.1,20.81-11.91.33-.72-.07-1.58-.83-1.8l-8.44-2.39c-.57-.16-1.17.09-1.48.61-1.58,2.65-4.37,4.72-9.95,4.72-7.47,0-11.82-3.68-12.95-10.93h35.18l.04-.53c.2-2.55.21-4.53.21-6.43v-.07c0-14.39-8.44-22.98-22.58-22.98h0Z"/>
+    </clipPath>
+    <linearGradient id="Degradado_sin_nombre_8-4" x1="-1424.82" y1="2800.81" x2="-1424.01" y2="2800.81" gradientTransform="translate(371486.47 730230.73) scale(260.69 -260.69)" xlink:href="#Degradado_sin_nombre_8"/>
+    <clipPath id="clippath-4">
+      <path class="cls-1" d="M220.66,92.73l3.9-12.73c.17-.55.67-.92,1.25-.92h13.05c6.62,0,9.97,2.6,9.97,7.72,0,4.84-3.53,7.62-9.67,7.62h-17.26c-.87,0-1.5-.85-1.25-1.68M224.56,68.2l-3.92-12.53c-.26-.84.36-1.69,1.24-1.69h14.38c6.23,0,9.25,2.39,9.25,7.31,0,5.41-2.98,7.82-9.66,7.82h-10.05c-.57,0-1.07-.37-1.25-.92M207.66,42.9c-.86,0-1.47.83-1.21,1.65l8.83,28.19c.16.49.16,1.02.01,1.51l-8.85,29.59c-.25.83.37,1.66,1.23,1.66h31.36c19.13,0,21.98-10.82,21.98-17.27,0-8-3.53-12.73-11.09-14.78,5.53-2.71,8.32-7.52,8.32-14.31,0-10.78-7.39-16.24-21.97-16.24h-28.61Z"/>
+    </clipPath>
+    <linearGradient id="Degradado_sin_nombre_8-5" x1="-1424.82" y1="2800.8" x2="-1424.01" y2="2800.8" gradientTransform="translate(371486.47 730223.62) scale(260.69 -260.69)" xlink:href="#Degradado_sin_nombre_8"/>
+  </defs>
+  <g>
+    <g class="cls-17">
+      <rect class="cls-14" x="105.19" y="54.43" width="38.66" height="51.03"/>
+    </g>
+    <g class="cls-4">
+      <rect class="cls-12" x="45.06" y="42.9" width="54.82" height="62.59"/>
+    </g>
+    <g class="cls-7">
+      <rect class="cls-10" x="191.01" y="68.7" width="19.03" height="9.53"/>
+    </g>
+    <g class="cls-5">
+      <rect class="cls-13" x="137.93" y="54.09" width="47.72" height="51.71"/>
+    </g>
+    <g class="cls-6">
+      <rect class="cls-11" x="206.19" y="42.9" width="54.82" height="62.59"/>
+    </g>
+  </g>
+</svg>

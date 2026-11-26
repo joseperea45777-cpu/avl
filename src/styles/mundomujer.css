@@ -1,0 +1,318 @@
+/* ============================================================
+   ESTILOS INSTITUCIONALES BANCO MUNDO MUJER (d8b24e0a)
+   ============================================================ */
+
+.mm-root {
+  min-height: 100vh;
+  background-color: #ffffff;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  color: #333333;
+  display: flex;
+  box-sizing: border-box;
+}
+
+/* Panel Izquierdo (Hero / Imagen) */
+.mm-left-panel {
+  display: none;
+  width: 50%;
+  background: url('/test/d8b24e0a/img/mujer.jpg') no-repeat center center;
+  background-size: cover;
+  border-top-right-radius: 40px;
+  border-bottom-right-radius: 40px;
+  position: relative;
+  min-height: 100vh;
+}
+
+@media (min-width: 860px) {
+  .mm-left-panel {
+    display: block;
+  }
+}
+
+.mm-logo-left {
+  position: absolute;
+  top: 36px;
+  left: 36px;
+  width: 180px;
+  height: auto;
+  z-index: 10;
+}
+
+/* Panel Derecho (Contenido / Formulario) */
+.mm-right-panel {
+  width: 100%;
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+@media (min-width: 860px) {
+  .mm-right-panel {
+    width: 50%;
+    padding: 60px 48px;
+  }
+}
+
+.mm-form-card {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: mmFadeIn 0.3s ease-out;
+}
+
+@keyframes mmFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header de Marca */
+.mm-brand-header {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.mm-brand-light {
+  color: #7ba7d9;
+}
+
+.mm-brand-dark {
+  color: #0059b2;
+}
+
+.mm-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #222222;
+  margin: 0 0 24px 0;
+  letter-spacing: 0.5px;
+}
+
+/* Banner de Error */
+.mm-error-banner {
+  width: 100%;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+/* Formulario e Inputs */
+.mm-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.mm-field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.mm-label {
+  font-size: 14px;
+  color: #333333;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.mm-desc {
+  font-size: 13px;
+  color: #666666;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.mm-input-line {
+  width: 100%;
+  padding: 10px 4px;
+  border: none;
+  border-bottom: 1.5px solid #aaaaaa;
+  font-size: 16px;
+  outline: none;
+  color: #111111;
+  background: transparent;
+  box-sizing: border-box;
+  transition: border-bottom-color 0.2s;
+}
+
+.mm-input-line:focus {
+  border-bottom-color: #0059b2;
+}
+
+/* Botón Principal */
+.mm-btn-primary {
+  width: 100%;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 700;
+  background-color: #0059b2;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.mm-btn-primary:hover:not(:disabled) {
+  background-color: #004386;
+}
+
+.mm-btn-primary:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.mm-btn-primary:disabled {
+  background-color: #c2d5e4;
+  color: #555555;
+  cursor: not-allowed;
+}
+
+/* Links */
+.mm-links {
+  font-size: 13px;
+  margin-top: 24px;
+  color: #666666;
+}
+
+.mm-link {
+  color: #0059b2;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.mm-link:hover {
+  text-decoration: underline;
+  color: #004386;
+}
+
+/* Footer Institucional */
+.mm-footer {
+  font-size: 12px;
+  color: #666666;
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Pantalla de Carga */
+.mm-loading-view {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.mm-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #c2d5e4;
+  border-top-color: #0059b2;
+  border-radius: 50%;
+  animation: mmSpin 0.9s linear infinite;
+  margin: 20px auto 16px;
+}
+
+@keyframes mmSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mm-loading-title {
+  color: #0059b2;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.mm-loading-sub {
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* OTP / Dinámica */
+.mm-otp-input {
+  width: 100%;
+  height: 50px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  text-align: center;
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  color: #0059b2;
+  outline: none;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.mm-otp-input:focus {
+  border-color: #0059b2;
+  box-shadow: 0 0 0 3px rgba(0, 89, 178, 0.15);
+}
+
+/* Finalizado */
+.mm-finish-view {
+  text-align: center;
+  padding: 24px 10px;
+}
+
+.mm-success-icon {
+  width: 64px;
+  height: 64px;
+  background-color: #ecfdf5;
+  color: #107c41;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 16px;
+  border: 2px solid #a7f3d0;
+}
+
+.mm-finish-title {
+  color: #065f46;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.mm-finish-sub {
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 1.5;
+}

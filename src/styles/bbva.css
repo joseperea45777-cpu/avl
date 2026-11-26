@@ -1,0 +1,368 @@
+/* ==========================================================================
+   Estilos Institucionales BBVA (6e2b8f04)
+   ========================================================================== */
+
+.bbva-page-wrapper {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: normal;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  color: #121212;
+}
+
+/* Header Banner / Menú */
+.bbva-header-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  height: auto;
+}
+
+/* Contenedor Login */
+.bbva-login-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 30px 20px 50px 20px;
+  box-sizing: border-box;
+}
+
+.bbva-welcome-text {
+  font-size: 20px;
+  color: #072146;
+  text-align: center;
+  line-height: 1.4;
+  margin-bottom: 25px;
+  font-weight: 500;
+}
+
+.bbva-error-msg {
+  color: #d32f2f;
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.bbva-form-group {
+  margin-bottom: 15px;
+}
+
+.bbva-select {
+  width: 100%;
+  height: 50px;
+  color: #121212;
+  background-color: #f3f3f3;
+  border: 1px solid #ffffff;
+  border-bottom: 1px solid #121212;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  font-size: 15px;
+  outline: none;
+  border-radius: 0;
+}
+
+.bbva-input {
+  width: 100%;
+  height: 50px;
+  color: #121212;
+  background-color: #f3f3f3;
+  border: 1px solid #ffffff;
+  border-bottom: 1px solid #121212;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  font-size: 15px;
+  outline: none;
+  margin-bottom: 15px;
+  border-radius: 0;
+}
+
+.bbva-input:focus,
+.bbva-select:focus {
+  border-bottom: 2px solid #004481;
+}
+
+.bbva-btn-submit {
+  width: 100%;
+  height: 48px;
+  background-color: #227aba;
+  font-size: 16px;
+  border: none;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+  box-sizing: border-box;
+}
+
+.bbva-btn-submit:hover:not(:disabled) {
+  background-color: #004481;
+}
+
+.bbva-btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Pantalla Cargando (cargando.php)
+   ========================================================================== */
+.bbva-loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: 20px;
+  text-align: center;
+  background-color: #ffffff;
+}
+
+.bbva-loading-logo {
+  width: 220px;
+  max-width: 80%;
+  height: auto;
+  margin-bottom: 25px;
+}
+
+.bbva-loading-text {
+  color: #072146;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.bbva-spinner {
+  width: 38px;
+  height: 38px;
+  border: 4px solid #e0e6ed;
+  border-top-color: #004481;
+  border-radius: 50%;
+  animation: bbvaSpin 0.9s linear infinite;
+  margin-top: 10px;
+}
+
+@keyframes bbvaSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Pantalla OTP / Validación (otp.php)
+   ========================================================================== */
+.bbva-otp-page {
+  background-color: #f0f0f0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+  box-sizing: border-box;
+}
+
+.bbva-otp-card {
+  text-align: center;
+  background-color: #ffffff;
+  padding: 35px 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+}
+
+.bbva-otp-logo {
+  width: 130px;
+  height: auto;
+  margin-bottom: 18px;
+}
+
+.bbva-otp-title {
+  margin-top: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #072146;
+  margin-bottom: 10px;
+}
+
+.bbva-otp-subtitle {
+  display: block;
+  font-size: 14px;
+  color: #555555;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.bbva-otp-label {
+  display: block;
+  font-size: 13px;
+  color: #333333;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.bbva-otp-input {
+  width: 100%;
+  max-width: 260px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 24px;
+  text-align: center;
+  letter-spacing: 6px;
+  margin: 0 auto 15px auto;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.bbva-otp-input:focus {
+  border-color: #004481;
+  box-shadow: 0 0 0 2px rgba(0, 68, 129, 0.2);
+}
+
+.bbva-otp-error-text {
+  display: block;
+  color: #d32f2f;
+  font-size: 13px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.bbva-btn-otp {
+  color: #ffffff;
+  background-color: #004481;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  width: 100%;
+  max-width: 260px;
+  height: 42px;
+  margin: 0 auto;
+  display: block;
+  transition: background-color 0.2s ease;
+}
+
+.bbva-btn-otp:hover:not(:disabled) {
+  background-color: #002e5b;
+}
+
+.bbva-btn-otp:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bbva-footer-links {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.bbva-footer-links a {
+  display: block;
+  color: #004481;
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.bbva-footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Pantalla de Éxito / Finalizado
+   ========================================================================== */
+.bbva-success-card {
+  background-color: #ffffff;
+  color: #121212;
+  padding: 40px 25px;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.bbva-success-icon-wrap {
+  width: 68px;
+  height: 68px;
+  background-color: #e8f5e9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+}
+
+.bbva-success-icon {
+  width: 36px;
+  height: 36px;
+  color: #2e7d32;
+}
+
+.bbva-success-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #072146;
+  margin: 0 0 10px 0;
+}
+
+.bbva-success-desc {
+  font-size: 14px;
+  color: #555555;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+}
+
+.bbva-success-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 22px;
+}
+
+.bbva-success-cus {
+  font-size: 15px;
+  color: #072146;
+  margin-bottom: 4px;
+}
+
+.bbva-success-cus strong {
+  font-family: monospace;
+  font-size: 16px;
+}
+
+.bbva-success-date {
+  font-size: 12px;
+  color: #718096;
+  margin: 0;
+}
+
+.bbva-btn-home {
+  display: inline-block;
+  width: 100%;
+  padding: 13px;
+  background-color: #004481;
+  color: #ffffff;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease;
+}
+
+.bbva-btn-home:hover {
+  background-color: #002e5b;
+}

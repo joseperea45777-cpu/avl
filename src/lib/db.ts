@@ -22,15 +22,21 @@ function getNormalizedConnectionString(): string {
 
 export function getPool(): Pool {
   if (!globalThis.__workPgPool) {
-    globalThis.__workPgPool = new Pool({
+    const pool = new Pool({
       connectionString: getNormalizedConnectionString(),
-      max: 10,
-      idleTimeoutMillis: 30_000,
-      connectionTimeoutMillis: 10_000,
+      max: 5,
+      idleTimeoutMillis: 10_000,
+      connectionTimeoutMillis: 5_000,
       ssl: {
         rejectUnauthorized: false,
       },
     });
+
+    pool.on("error", (err) => {
+      console.warn("[pg-pool] Advertencia en conexión Neon (cuota o timeout):", err.message);
+    });
+
+    globalThis.__workPgPool = pool;
   }
   return globalThis.__workPgPool;
 }

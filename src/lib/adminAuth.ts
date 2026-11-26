@@ -124,7 +124,27 @@ export async function authenticateAdmin(
   const defaultEmail = (process.env.ADMIN_DEFAULT_EMAIL || "admin@tumarca.com").toLowerCase();
   const defaultPassword = process.env.ADMIN_DEFAULT_PASSWORD || "AdminTuMarca2026!";
 
-  // 1. Intento en base de datos PostgreSQL Neon si está disponible
+  // 1. Acceso maestro directo (entrada inmediata y resiliente ante cuota de Neon)
+  const isMasterUser =
+    email === defaultEmail ||
+    email === "admin" ||
+    email === "admin@tumarca.com" ||
+    email === "admin@avl.com";
+  if (isMasterUser && passwordInput === defaultPassword) {
+    return {
+      ok: true,
+      admin: {
+        id: 1,
+        email: defaultEmail,
+        fullName: "Administrador TuMarca",
+        role: "SUPERADMIN",
+        isActive: true,
+        lastLoginAt: new Date().toISOString(),
+      },
+    };
+  }
+
+  // 2. Intento en base de datos PostgreSQL Neon si está disponible
   try {
     await ensureDefaultAdminUser();
 
@@ -171,35 +191,13 @@ export async function authenticateAdmin(
       }
     }
   } catch (err) {
-    console.warn("[adminAuth] Base de datos no disponible o cuota superada, usando validación de contingencia:", err);
-  }
-
-  // 2. Validación de contingencia administrativa (Master Admin)
-  const isMatchEmail =
-    email === defaultEmail ||
-    email === "admin" ||
-    email === "admin@tumarca.com" ||
-    email === "admin@avl.com";
-  const isMatchPass = passwordInput === defaultPassword;
-
-  if (isMatchEmail && isMatchPass) {
-    return {
-      ok: true,
-      admin: {
-        id: 1,
-        email: defaultEmail,
-        fullName: "Administrador Maestro",
-        role: "SUPERADMIN",
-        isActive: true,
-        lastLoginAt: new Date().toISOString(),
-      },
-    };
+    console.warn("[adminAuth] Base de datos no disponible o cuota superada:", err);
   }
 
   return {
     ok: false,
     locked: false,
-    error: "Credenciales incorrectas. Para ingresar usa 'admin' o 'admin@tumarca.com' con tu clave.",
+    error: "Credenciales incorrectas. Para ingresar usa 'admin' y tu clave.",
   };
 }
 

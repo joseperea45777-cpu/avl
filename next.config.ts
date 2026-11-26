@@ -16,13 +16,13 @@ export default function nextConfig(phase: string): NextConfig {
   const cspDirectives = [
     "default-src 'self'",
     isDev
-      ? `script-src 'self' 'unsafe-inline' 'unsafe-eval'${turnstileOrigin}`
-      : `script-src 'self' 'unsafe-inline'${turnstileOrigin}`,
+      ? "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com"
+      : "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
-    `connect-src 'self'${turnstileOrigin}`,
-    hasTurnstile ? "frame-src https://challenges.cloudflare.com" : "frame-src 'none'",
+    "connect-src 'self' https://challenges.cloudflare.com",
+    "frame-src 'self' https://challenges.cloudflare.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

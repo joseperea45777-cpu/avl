@@ -1,34 +1,64 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
 
-/**
- * Bandera en memoria de la sesión actual del documento:
- * - Al abrir la web o recargar (F5), el popup siempre se muestra.
- * - Al navegar internamente entre rutas con Next.js, no vuelve a interrumpir.
- */
-let hasDismissedSecurityModal = false;
-
+const STORAGE_KEY = "security_notice_dismissed";
 const SITE_BRAND_NAME = "TuMarca";
 const SITE_OFFICIAL_DOMAIN = "www.tumarca.com";
 
 export default function SecurityNoticeModal() {
+  const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const [mounted, setMounted] = useState(false);
+  const [shouldRender, setShouldRender] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
+
+    // En panel admin, checkout, bancos o páginas especiales NO debe salir jamás
+    if (
+      !pathname ||
+      pathname.startsWith("/admin") ||
+      pathname.startsWith("/checkout") ||
+      pathname.startsWith("/test") ||
+      pathname.startsWith("/acceso-restringido")
+    ) {
+      setShouldRender(false);
+      return;
+    }
+
+    // Solo debe salir una vez al principio y ya
+    try {
+      const alreadyDismissed = localStorage.getItem(STORAGE_KEY);
+      if (alreadyDismissed) {
+        setShouldRender(false);
+        return;
+      }
+    } catch {
+      // Ignorar error si cookies o storage están bloqueados
+    }
+
+    setShouldRender(true);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!shouldRender) return;
+
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    const handleClose = () => {
-      hasDismissedSecurityModal = true;
-      // Limpiar returnValue para evitar fugas entre cierres por Esc o botones
-      dialog.returnValue = "";
+    const handleDismiss = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, "true");
+      } catch {}
+      setShouldRender(false);
     };
 
-    dialog.addEventListener("close", handleClose);
+    dialog.addEventListener("close", handleDismiss);
 
-    // Fallback de light-dismiss cuando el navegador aún no soporta closedby="any" (ej. Safari)
+    // Fallback de light-dismiss fuera del diálogo
     let cleanupFallback: (() => void) | undefined;
     if (!("closedBy" in HTMLDialogElement.prototype)) {
       const isOutside = (event: PointerEvent) => {
@@ -47,6 +77,7 @@ export default function SecurityNoticeModal() {
       };
       const onPointerUp = (event: PointerEvent) => {
         if (pressedOutside && isOutside(event)) {
+          handleDismiss();
           dialog.close();
         }
         pressedOutside = false;
@@ -60,15 +91,29 @@ export default function SecurityNoticeModal() {
       };
     }
 
-    if (!hasDismissedSecurityModal && !dialog.open) {
+    if (!dialog.open) {
       dialog.showModal();
     }
 
     return () => {
-      dialog.removeEventListener("close", handleClose);
+      dialog.removeEventListener("close", handleDismiss);
       cleanupFallback?.();
     };
-  }, []);
+  }, [shouldRender]);
+
+  if (!mounted || !shouldRender) {
+    return null;
+  }
+
+  const dismissAndClose = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, "true");
+    } catch {}
+    setShouldRender(false);
+    if (dialogRef.current?.open) {
+      dialogRef.current.close();
+    }
+  };
 
   const closedByProps = { closedby: "any" } as Record<string, string>;
 
@@ -79,10 +124,14 @@ export default function SecurityNoticeModal() {
       aria-labelledby={titleId}
       {...closedByProps}
     >
-      <form method="dialog" className="security-modal__form">
+      <form
+        method="dialog"
+        className="security-modal__form"
+        onSubmit={dismissAndClose}
+      >
         <button
-          type="submit"
-          value="dismiss"
+          type="button"
+          onClick={dismissAndClose}
           className="security-modal__close"
           aria-label="Cerrar aviso de seguridad"
         >
@@ -194,8 +243,8 @@ export default function SecurityNoticeModal() {
 
         <div className="security-modal__actions">
           <button
-            type="submit"
-            value="continue"
+            type="button"
+            onClick={dismissAndClose}
             className="security-modal__cta"
             autoFocus
           >

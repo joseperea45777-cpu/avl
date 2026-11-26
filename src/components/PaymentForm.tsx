@@ -129,15 +129,9 @@ export default function PaymentForm({
     `idem-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
   );
 
-  // Polyfill condicional obligatorio para <input type="checkbox" switch>
+  // Switch toggle accesible para detalle de pago
   useEffect(() => {
-    if (
-      schema.showDetailSwitch &&
-      typeof HTMLInputElement !== "undefined" &&
-      !("switch" in HTMLInputElement.prototype)
-    ) {
-      import("input-switch-polyfill").catch(() => {});
-    }
+    // No requiere polyfills pesados en runtime
   }, [schema.showDetailSwitch]);
 
   const currencyField = schema.fields.find((f) => f.kind === "currency");

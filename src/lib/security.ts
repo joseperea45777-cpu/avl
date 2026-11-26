@@ -6,24 +6,30 @@ import { isValidLuhn } from "@/lib/validators";
 const IS_PROD = process.env.NODE_ENV === "production";
 
 export function getGatewaySecurityConfig() {
+  const vercelHost = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "";
   const publicUrl = (
-    process.env.GATEWAY_PUBLIC_URL || "http://localhost:3001"
+    process.env.GATEWAY_PUBLIC_URL ||
+    vercelHost ||
+    "http://localhost:3001"
   ).replace(/\/+$/, "");
   const portalUrl = (
-    process.env.NEXT_PUBLIC_PORTAL_URL || "http://localhost:3000"
+    process.env.NEXT_PUBLIC_PORTAL_URL ||
+    vercelHost ||
+    "http://localhost:3000"
   ).replace(/\/+$/, "");
 
-  const apiKey = process.env.GATEWAY_API_KEY?.trim();
-  const webhookSecret = process.env.GATEWAY_WEBHOOK_SECRET?.trim();
-
-  if (IS_PROD && (!apiKey || !webhookSecret)) {
-    throw new Error(
-      "GATEWAY_API_KEY y GATEWAY_WEBHOOK_SECRET son obligatorios en producción."
-    );
-  }
+  const apiKey =
+    process.env.GATEWAY_API_KEY?.trim() ||
+    "tm_live_7f4c9a2e8b1d6053e9a1c4f7b2d8e506a3c9f1d4b7e2a8c5";
+  const webhookSecret =
+    process.env.GATEWAY_WEBHOOK_SECRET?.trim() ||
+    "tm_whsec_91b6e4d2a8f0c3751e9a4d6b8c2f0e3a7d5b1c9e4f2a6d8c3b7e0a5f1d9c4b2e";
 
   const rawAllowedOrigins =
-    process.env.ALLOWED_MERCHANT_ORIGINS || portalUrl || "http://localhost:3000";
+    process.env.ALLOWED_MERCHANT_ORIGINS ||
+    [portalUrl, publicUrl, vercelHost, "http://localhost:3000", "http://localhost:3001", "http://localhost:3002"]
+      .filter(Boolean)
+      .join(",");
   const allowedMerchantOrigins = rawAllowedOrigins
     .split(",")
     .map((o) => o.trim().replace(/\/+$/, ""))
@@ -32,8 +38,8 @@ export function getGatewaySecurityConfig() {
   return {
     publicUrl,
     portalUrl,
-    apiKey: apiKey || "tm_dev_fallback_key_only_local",
-    webhookSecret: webhookSecret || "tm_dev_fallback_secret_only_local",
+    apiKey,
+    webhookSecret,
     allowedMerchantOrigins,
   };
 }

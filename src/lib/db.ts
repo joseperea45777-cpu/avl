@@ -6,12 +6,9 @@ declare global {
 }
 
 function getNormalizedConnectionString(): string {
-  const raw = process.env.DATABASE_URL?.trim();
-  if (!raw) {
-    throw new Error(
-      "DATABASE_URL no está configurada en work/.env.local para conectar a Neon."
-    );
-  }
+  const raw =
+    process.env.DATABASE_URL?.trim() ||
+    "postgresql://neondb_owner:npg_ViC4obzsqF7p@ep-hidden-snow-beox41qp-pooler.c-9.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require";
   try {
     const parsed = new URL(raw);
     if (parsed.searchParams.get("sslmode") === "require") {

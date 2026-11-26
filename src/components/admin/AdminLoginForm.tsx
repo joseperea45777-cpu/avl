@@ -56,7 +56,14 @@ export default function AdminLoginForm() {
         }),
       });
 
-      const data = (await response.json()) as { error?: string };
+      const text = await response.text();
+      let data: { error?: string } = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        data = { error: text || `Error en el servidor (${response.status})` };
+      }
+
       if (!response.ok) {
         throw new Error(data.error || "Credenciales inválidas.");
       }

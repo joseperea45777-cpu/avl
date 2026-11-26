@@ -74,9 +74,9 @@ export default function RootLayout({
               <Link className="gw-top-header__link" href="/admin">
                 Panel Admin
               </Link>
-              <a className="gw-top-header__link" href={portalUrl}>
-                Ir al portal
-              </a>
+              <Link className="gw-top-header__link" href="/">
+                Inicio
+              </Link>
             </div>
           </div>
         </header>

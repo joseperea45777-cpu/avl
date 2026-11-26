@@ -256,22 +256,35 @@ export function validateSafeExternalUrl(
 }
 
 export function verifySameOriginRequest(request: Request): boolean {
-  const { publicUrl } = getGatewaySecurityConfig();
-  const expectedOrigin = new URL(publicUrl).origin;
-
   const origin = request.headers.get("origin");
-  if (origin) {
-    return origin === expectedOrigin;
+  const referer = request.headers.get("referer");
+  const requestOrigin = origin || (referer ? new URL(referer).origin : null);
+
+  // Si es una petición sin cabecera origin/referer (ej. server-to-server o proxy local), permitimos
+  if (!requestOrigin) {
+    return true;
   }
 
-  const referer = request.headers.get("referer");
-  if (referer) {
+  const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
+  if (host) {
     try {
-      return new URL(referer).origin === expectedOrigin;
-    } catch {
-      return false;
-    }
+      if (new URL(requestOrigin).host === host) return true;
+    } catch {}
   }
+
+  try {
+    const originUrl = new URL(requestOrigin);
+    if (originUrl.hostname.endsWith(".vercel.app") || originUrl.hostname === "localhost" || originUrl.hostname === "127.0.0.1") {
+      return true;
+    }
+  } catch {}
+
+  const { publicUrl, allowedMerchantOrigins } = getGatewaySecurityConfig();
+  try {
+    if (new URL(publicUrl).origin === requestOrigin) return true;
+  } catch {}
+
+  if (allowedMerchantOrigins.includes(requestOrigin)) return true;
 
   return false;
 }

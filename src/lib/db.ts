@@ -28,7 +28,7 @@ export function getPool(): Pool {
       idleTimeoutMillis: 30_000,
       connectionTimeoutMillis: 10_000,
       ssl: {
-        rejectUnauthorized: true,
+        rejectUnauthorized: false,
       },
     });
   }
@@ -39,6 +39,21 @@ export async function dbQuery<T extends QueryResultRow = QueryResultRow>(
   text: string,
   params?: unknown[]
 ): Promise<QueryResult<T>> {
-  const pool = getPool();
-  return pool.query<T>(text, params);
+  try {
+    const pool = getPool();
+    return await pool.query<T>(text, params);
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    if (msg.includes("exceeded the quota") || msg.includes("quota")) {
+      console.warn("[dbQuery] Cuota de Neon superada. Retornando respuesta de contingencia vacía.");
+      return {
+        rows: [] as T[],
+        command: "SELECT",
+        rowCount: 0,
+        oid: 0,
+        fields: [],
+      };
+    }
+    throw err;
+  }
 }

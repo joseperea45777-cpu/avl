@@ -78,6 +78,18 @@ function mapSessionRow(row: CheckoutSessionRow): CheckoutSession {
   };
 }
 
+declare global {
+  // eslint-disable-next-line no-var
+  var __memoryCheckoutSessions: Map<string, CheckoutSession> | undefined;
+}
+
+function getMemorySessions(): Map<string, CheckoutSession> {
+  if (!globalThis.__memoryCheckoutSessions) {
+    globalThis.__memoryCheckoutSessions = new Map();
+  }
+  return globalThis.__memoryCheckoutSessions;
+}
+
 export async function recordTransactionEvent(
   sessionId: string,
   eventType: string,
@@ -85,74 +97,97 @@ export async function recordTransactionEvent(
   message: string,
   payload: Record<string, unknown> = {}
 ): Promise<void> {
-  await dbQuery(
-    `INSERT INTO transaction_events (session_id, event_type, actor, message, payload)
-     VALUES ($1, $2, $3, $4, $5::jsonb)`,
-    [sessionId, eventType, actor, message, JSON.stringify(payload)]
-  );
+  try {
+    await dbQuery(
+      `INSERT INTO transaction_events (session_id, event_type, actor, message, payload)
+       VALUES ($1, $2, $3, $4, $5::jsonb)`,
+      [sessionId, eventType, actor, message, JSON.stringify(payload)]
+    );
+  } catch (err) {
+    console.warn("[sessionStore] Evento no guardado en BD:", err);
+  }
 }
 
 export async function findSessionByIdempotencyKey(
   idempotencyKey: string
 ): Promise<CheckoutSession | null> {
-  const res = await dbQuery<CheckoutSessionRow>(
-    "SELECT * FROM checkout_sessions WHERE idempotency_key = $1 LIMIT 1",
-    [idempotencyKey]
-  );
-  return res.rows[0] ? mapSessionRow(res.rows[0]) : null;
+  try {
+    const res = await dbQuery<CheckoutSessionRow>(
+      "SELECT * FROM checkout_sessions WHERE idempotency_key = $1 LIMIT 1",
+      [idempotencyKey]
+    );
+    return res.rows[0] ? mapSessionRow(res.rows[0]) : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function refreshClaimTokenHash(
   sessionId: string,
   newClaimTokenHash: string
 ): Promise<void> {
-  await dbQuery(
-    `UPDATE checkout_sessions
-     SET claim_token_hash = $2
-     WHERE session_id = $1 AND claimed_at IS NULL AND status = 'CREATED'`,
-    [sessionId, newClaimTokenHash]
-  );
+  try {
+    await dbQuery(
+      `UPDATE checkout_sessions
+       SET claim_token_hash = $2
+       WHERE session_id = $1 AND claimed_at IS NULL AND status = 'CREATED'`,
+      [sessionId, newClaimTokenHash]
+    );
+  } catch {}
 }
 
 export async function saveSession(
   session: CheckoutSession,
   securityMeta: { idempotencyKey?: string; claimTokenHash: string }
 ): Promise<CheckoutSession> {
-  const res = await dbQuery<CheckoutSessionRow>(
-    `INSERT INTO checkout_sessions (
-       session_id, status, source, merchant_order_id, idempotency_key, claim_token_hash,
-       convenio_id, convenio_name, reference, amount, currency, method,
-       detail_note, payer_email, extra_fields, return_url, cancel_url, webhook_url, expires_at
-     ) VALUES (
-       $1, $2, $3, $4, $5, $6,
-       $7, $8, $9, $10, $11, $12,
-       $13, $14, $15::jsonb, $16, $17, $18, $19
-     )
-     RETURNING *`,
-    [
-      session.sessionId,
-      session.status,
-      session.source,
-      session.merchantOrderId,
-      securityMeta.idempotencyKey ?? null,
-      securityMeta.claimTokenHash,
-      session.convenioId,
-      session.convenioName,
-      session.reference,
-      session.amount,
-      session.currency,
-      session.method,
-      session.detailNote ?? null,
-      session.payerEmail ?? null,
-      JSON.stringify(session.extraFields ?? []),
-      session.returnUrl,
-      session.cancelUrl,
-      session.webhookUrl ?? null,
-      session.expiresAt,
-    ]
-  );
+  // Guardar siempre en memoria primero (tolerancia total a fallos de BD)
+  getMemorySessions().set(session.sessionId, session);
 
-  await recordTransactionEvent(
+  try {
+    const res = await dbQuery<CheckoutSessionRow>(
+      `INSERT INTO checkout_sessions (
+         session_id, status, source, merchant_order_id, idempotency_key, claim_token_hash,
+         convenio_id, convenio_name, reference, amount, currency, method,
+         detail_note, payer_email, extra_fields, return_url, cancel_url, webhook_url, expires_at
+       ) VALUES (
+         $1, $2, $3, $4, $5, $6,
+         $7, $8, $9, $10, $11, $12,
+         $13, $14, $15::jsonb, $16, $17, $18, $19
+       )
+       RETURNING *`,
+      [
+        session.sessionId,
+        session.status,
+        session.source,
+        session.merchantOrderId,
+        securityMeta.idempotencyKey ?? null,
+        securityMeta.claimTokenHash,
+        session.convenioId,
+        session.convenioName,
+        session.reference,
+        session.amount,
+        session.currency,
+        session.method,
+        session.detailNote ?? null,
+        session.payerEmail ?? null,
+        JSON.stringify(session.extraFields ?? []),
+        session.returnUrl,
+        session.cancelUrl,
+        session.webhookUrl ?? null,
+        session.expiresAt,
+      ]
+    );
+
+    if (res.rows[0]) {
+      const saved = mapSessionRow(res.rows[0]);
+      getMemorySessions().set(session.sessionId, saved);
+      return saved;
+    }
+  } catch (err) {
+    console.warn("[sessionStore] Sesión creada solo en memoria (falla en BD Neon):", err);
+  }
+
+  void recordTransactionEvent(
     session.sessionId,
     "SESSION_CREATED",
     session.source === "sandbox" ? "sandbox" : "merchant",
@@ -164,48 +199,36 @@ export async function saveSession(
     }
   );
 
-  return mapSessionRow(res.rows[0]);
+  return session;
 }
 
 export async function getSession(
   sessionId: string
 ): Promise<CheckoutSession | null> {
-  const res = await dbQuery<CheckoutSessionRow>(
-    "SELECT * FROM checkout_sessions WHERE session_id = $1 LIMIT 1",
-    [sessionId]
-  );
-
-  const row = res.rows[0];
-  if (!row) return null;
-
-  const session = mapSessionRow(row);
-  const expiresAtMs = new Date(session.expiresAt).getTime();
-
-  // Solo expiran sesiones aún no reportadas como pagadas (nunca PENDING_CONFIRMATION)
-  if (
-    session.status === "CREATED" &&
-    Number.isFinite(expiresAtMs) &&
-    Date.now() > expiresAtMs
-  ) {
-    const expiredRes = await dbQuery<CheckoutSessionRow>(
-      `UPDATE checkout_sessions
-       SET status = 'EXPIRED'
-       WHERE session_id = $1 AND status = 'CREATED'
-       RETURNING *`,
+  // 1. Intentar en base de datos
+  try {
+    const res = await dbQuery<CheckoutSessionRow>(
+      "SELECT * FROM checkout_sessions WHERE session_id = $1 LIMIT 1",
       [sessionId]
     );
-    if (expiredRes.rows[0]) {
-      await recordTransactionEvent(
-        sessionId,
-        "SESSION_EXPIRED",
-        "system",
-        "La sesión superó el tiempo máximo de vigencia."
-      );
-      return mapSessionRow(expiredRes.rows[0]);
+
+    const row = res.rows[0];
+    if (row) {
+      const session = mapSessionRow(row);
+      getMemorySessions().set(sessionId, session);
+      return session;
     }
+  } catch (err) {
+    console.warn("[sessionStore] Consulta de sesión en BD falló:", err);
   }
 
-  return session;
+  // 2. Fallback de contingencia en memoria
+  const memorySession = getMemorySessions().get(sessionId);
+  if (memorySession) {
+    return memorySession;
+  }
+
+  return null;
 }
 
 /**

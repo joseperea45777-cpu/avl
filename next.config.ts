@@ -53,7 +53,7 @@ export default function nextConfig(phase: string): NextConfig {
     reactStrictMode: true,
     poweredByHeader: false,
     outputFileTracingRoot: __dirname,
-    distDir: isDev ? ".next" : ".next-build",
+    distDir: ".next",
     async headers() {
       return [
         {

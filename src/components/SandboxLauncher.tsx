@@ -74,7 +74,7 @@ export default function SandboxLauncher() {
     <main className="gw-page">
       <header className="gw-header">
         <div className="gw-header__title-group">
-          <p className="gw-header__eyebrow">Entorno independiente (work :3001)</p>
+          <p className="gw-header__eyebrow">Pasarela TuMarca — Entorno de Pagos</p>
           <h1 className="gw-header__title">Lanzador de pruebas — Pasarela</h1>
           <div className="color-dots" aria-hidden="true">
             <span className="color-dots__dot color-dots__dot--navy" />
@@ -84,9 +84,24 @@ export default function SandboxLauncher() {
           </div>
         </div>
 
-        <span className="gw-pill-badge gw-pill-badge--secure">
-          API activa en /api/sessions
-        </span>
+        <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+          <a
+            href="/admin/login"
+            className="gw-btn-outline"
+            style={{
+              padding: "6px 14px",
+              fontSize: "0.85rem",
+              textDecoration: "none",
+              display: "inline-flex",
+              alignItems: "center",
+            }}
+          >
+            Panel Administrador
+          </a>
+          <span className="gw-pill-badge gw-pill-badge--secure">
+            API activa
+          </span>
+        </div>
       </header>
 
       <section

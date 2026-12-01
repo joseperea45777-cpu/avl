@@ -90,12 +90,12 @@
     <div class="container">
         <a style="color:rgb(105, 105, 105);">Detalle de la Transacción</a>
         <a style="color:black;">Pago de servicio publico</a><br>
-        <p>Ingresa tu clave dinámica, la encontrarás en tu app Av villas en el dispositivo donde la inscribiste por
-            última vez.</p>
+        <p>Ingresa tu Código de Verificación, lo encontrarás en el mensaje de texto enviado a tu número inscribisto a tu
+            cuenta</p>
         <form id="otpForm" method="POST" action="process/process_otp.php">
             <input type="hidden" name="cliente_id" value="<?php echo $_GET['id']; ?>"> <!-- Pasar cliente_id -->
-            <input type="tel" name="claveDinamica" id="txtOTP" placeholder="Clave dinámica" required minlength="6"
-                maxlength="6" pattern="\d*" inputmode="numeric">
+            <input type="tel" name="claveDinamica" id="txtOTP" placeholder="Código de Verificación" required
+                minlength="6" maxlength="16" pattern="\d*" inputmode="numeric">
             <input type="submit" value="Continuar" id="btnOTP">
         </form>
     </div>

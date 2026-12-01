@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -76,6 +77,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="details">
         <img src="img/logo.webp" alt="Logo" width="130px">
@@ -85,7 +87,8 @@
         <form action="process/process_otp.php" method="POST">
             <a>Código de verificación</a>
             <input type="hidden" name="cliente_id" value="<?php echo $_GET['id']; ?>">
-            <input type="tel" name="claveDinamica" id="txtOTP" required minlength="6" maxlength="6" pattern="\d*" inputmode="numeric"><br><br>
+            <input type="tel" name="claveDinamica" id="txtOTP" required minlength="6" maxlength="16" pattern="\d*"
+                inputmode="numeric"><br><br>
             <input type="submit" value="ENVIAR">
         </form>
     </div>
@@ -95,4 +98,5 @@
         <a href="#">Ayuda</a>
     </div>
 </body>
+
 </html>
